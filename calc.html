@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-67N2BXK19B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-67N2BXK19B');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="index, follow" />
@@ -325,8 +333,8 @@
     </header>
 
     <div class="tabs">
-      <button type="button" class="tab-btn active" id="tab-cleaning" onclick="switchTab('cleaning')">입주청소 진단</button>
-      <button type="button" class="tab-btn" id="tab-moving" onclick="switchTab('moving')">포장·소형이사 진단</button>
+      <button type="button" class="tab-btn active" id="tab-cleaning" onclick="switchTab('cleaning', true)">입주청소 진단</button>
+      <button type="button" class="tab-btn" id="tab-moving" onclick="switchTab('moving', true)">포장·소형이사 진단</button>
     </div>
 
     <!-- 입주청소 패널 -->
@@ -483,6 +491,12 @@
   </div>
 
   <script>
+    function trackEvent(eventName, params) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, Object.assign({ transport_type: "beacon" }, params || {}));
+      }
+    }
+
     // 기본 안전 폴백(isa-guide-hub 페이지) -> 로드 직후 site_config.json의 실제 디비디비딥 링크로 자동 교체됨
     const CAMPAIGN_LINKS = {
       modooclean: "https://pilotstackguide.com/isa-guide-hub/posts/move-in-cleaning-extra-fee-defense-guide.html",
@@ -531,12 +545,15 @@
       if (callback) callback();
     }
 
-    function switchTab(tab) {
+    function switchTab(tab, fromUser) {
       const isClean = tab === "cleaning";
       document.getElementById("tab-cleaning").classList.toggle("active", isClean);
       document.getElementById("tab-moving").classList.toggle("active", !isClean);
       document.getElementById("panel-cleaning").classList.toggle("hidden", !isClean);
       document.getElementById("panel-moving").classList.toggle("hidden", isClean);
+      if (fromUser) {
+        trackEvent("tab_switch", { tab: tab });
+      }
     }
 
     function calcCleaning() {
@@ -632,7 +649,7 @@
       const ctaArea = document.getElementById("clean-cta-area");
       if (dateStatus === "within60") {
         ctaArea.innerHTML =
-          '<a class="cta-btn" href="' + CAMPAIGN_LINKS.modooclean + '" target="_blank" rel="noopener noreferrer">위 기준(' + minP + '~' + maxP + '만 원)으로 정찰 비교 견적 확인하기 &rarr;</a>' +
+          '<a class="cta-btn" href="' + CAMPAIGN_LINKS.modooclean + '" target="_blank" rel="noopener noreferrer" onclick="trackEvent(\'affiliate_cta_click\', { campaign: \'modooclean\', tab: \'cleaning\', pyeong: ' + p + ' })">위 기준(' + minP + '~' + maxP + '만 원)으로 정찰 비교 견적 확인하기 &rarr;</a>' +
           '<p class="cta-note">최소 2~3곳 비교 후 위 확인 문자에 명확히 답하는 업체를 고르는 것이 가장 안전합니다.</p>';
       } else {
         ctaArea.innerHTML =
@@ -715,10 +732,11 @@
         "3) 적재물 배상책임보험 가입 여부와 정식 계약서 발행이 가능한지 확인 부탁드립니다.";
 
       const ctaArea = document.getElementById("move-cta-area");
-      const link = mType === "small" ? CAMPAIGN_LINKS.yongdal24 : CAMPAIGN_LINKS.modoo24;
+      const campKey = mType === "small" ? "yongdal24" : "modoo24";
+      const link = CAMPAIGN_LINKS[campKey];
       if (dateStatus === "within") {
         ctaArea.innerHTML =
-          '<a class="cta-btn" href="' + link + '" target="_blank" rel="noopener noreferrer">위 기준(' + minP + '~' + maxP + '만 원)으로 ' + (mType === "small" ? "소형이사" : "포장이사") + ' 견적 비교하기 &rarr;</a>' +
+          '<a class="cta-btn" href="' + link + '" target="_blank" rel="noopener noreferrer" onclick="trackEvent(\'affiliate_cta_click\', { campaign: \'' + campKey + '\', tab: \'moving\', move_type: \'' + mType + '\' })">위 기준(' + minP + '~' + maxP + '만 원)으로 ' + (mType === "small" ? "소형이사" : "포장이사") + ' 견적 비교하기 &rarr;</a>' +
           '<p class="cta-note">' + (mType === "small" ? "단순 화물·짐 1~2개 운반이 아닌 실제 원룸·투룸 이사 기준 비교입니다." : "방문 또는 상세 견적을 최소 2~3곳 비교해 계약서에 옵션을 명시하세요.") + '</p>';
       } else {
         ctaArea.innerHTML =
@@ -729,6 +747,9 @@
     function copyText(preId, btnId) {
       const text = document.getElementById(preId).textContent;
       const btn = document.getElementById(btnId);
+      trackEvent("sms_copy", {
+        tab: preId === "clean-sms-text" ? "cleaning" : "moving"
+      });
       const done = () => {
         btn.textContent = "복사 완료!";
         btn.classList.add("copied");
@@ -759,7 +780,7 @@
 
     // URL 파라미터(?tab=moving) 지원, 초기 계산 후 site_config.json에서 디비디비딥 링크 자동 동기화
     const params = new URLSearchParams(window.location.search);
-    if (params.get("tab") === "moving") switchTab("moving");
+    if (params.get("tab") === "moving") switchTab("moving", false);
     calcCleaning();
     calcMoving();
     syncCampaignLinksFromConfig();
