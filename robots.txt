@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gojaehyeon30-source.github.io/isa-guide-hub/sitemap.xml
-Sitemap: https://gojaehyeon30-source.github.io/stackpilot-hub/sitemap.xml
+Sitemap: https://pilotstackguide.com/isa-guide-hub/sitemap.xml
+Sitemap: https://pilotstackguide.com/stackpilot-hub/sitemap.xml
