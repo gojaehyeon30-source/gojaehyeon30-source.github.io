@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>2026 입주청소·이사 적정가 &amp; 현장 추가금 10초 계산기</title>
+  <meta name="description" content="평수, 신축·구축, 오염 상태만 선택하면 2026년 입주청소·포장이사 적정 시세, 현장 추가금 위험도, 계약 전 필수 문자 특약을 자동으로 계산해 드립니다." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pilotstackguide.com/calc.html" />
+  <meta property="og:title" content="입주청소·이사 적정가 &amp; 추가금 위험도 10초 계산기" />
+  <meta property="og:description" content="내 집 조건으로 적정 견적 범위와 계약 전 보낼 추가금 방어 문자 문구를 바로 확인하세요." />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn-bg: #fffbeb;
+      --warn-ink: #b45309;
+      --danger-bg: #fef2f2;
+      --danger-ink: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .notice-bar {
+      font-size: 12px;
+      color: var(--muted);
+      background: #eef2f6;
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    header h1 {
+      font-size: 21px;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e5e7eb;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4b5563;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .field {
+      margin-bottom: 18px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .label-row label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .val-badge {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .btn-group.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .opt-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .check-list {
+      display: grid;
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13.5px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .result-card {
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .result-top {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .result-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .price-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .meta-box {
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12.5px;
+    }
+    .meta-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+    }
+    .meta-box strong {
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .risk-box {
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+    .risk-low { background: var(--accent-soft); color: #115e59; }
+    .risk-mid { background: var(--warn-bg); color: var(--warn-ink); }
+    .risk-high { background: var(--danger-bg); color: var(--danger-ink); }
+    .risk-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+    }
+    .sms-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .sms-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .sms-header span {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .copy-btn {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: var(--accent);
+      color: #fff;
+    }
+    .sms-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #374151;
+      line-height: 1.55;
+    }
+    .cta-area {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--ink);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .cta-btn:hover {
+      background: #1f2937;
+    }
+    .cta-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 8px 0 0;
+      text-align: center;
+    }
+    .cutoff-box {
+      background: #f3f4f6;
+      color: #374151;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .guide-links {
+      background: transparent;
+      border: none;
+      padding: 6px 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .guide-links a {
+      color: #374151;
+      text-decoration: underline;
+      display: inline-block;
+      margin-right: 12px;
+      margin-top: 4px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="notice-bar">
+      2026년 국내 평균 시세 참고용 계산기입니다. 하단 제휴 비교 링크를 통해 상담이 완료될 경우 소정의 수수료를 제공받을 수 있습니다.
+    </div>
+
+    <header>
+      <h1>입주청소·이사 적정가 &amp; 추가금 계산기</h1>
+      <p>집 조건만 고르면 적정 시세 범위와 계약 전 보낼 확인 문자를 바로 정리해 드립니다.</p>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-cleaning" onclick="switchTab('cleaning')">입주청소 진단</button>
+      <button type="button" class="tab-btn" id="tab-moving" onclick="switchTab('moving')">포장·소형이사 진단</button>
+    </div>
+
+    <!-- 입주청소 패널 -->
+    <div id="panel-cleaning">
+      <div class="card">
+        <div class="field">
+          <div class="label-row">
+            <label for="clean-pyeong">공급 평수</label>
+            <span class="val-badge" id="clean-pyeong-label">34평</span>
+          </div>
+          <input type="range" id="clean-pyeong" min="10" max="50" value="34" oninput="calcCleaning()" />
+          <div class="range-ticks">
+            <span>10평(원룸)</span>
+            <span>24평</span>
+            <span>34평</span>
+            <span>50평</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>건물 상태</label></div>
+          <div class="btn-group" id="clean-cond-group">
+            <button type="button" class="opt-btn selected" data-val="new" onclick="pick('clean-cond-group', this, calcCleaning)">신축 첫 입주</button>
+            <button type="button" class="opt-btn" data-val="mid" onclick="pick('clean-cond-group', this, calcCleaning)">구축 (5~10년)</button>
+            <button type="button" class="opt-btn" data-val="old" onclick="pick('clean-cond-group', this, calcCleaning)">구축 (10년 이상)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>구조 특성</label></div>
+          <div class="btn-group two" id="clean-struct-group">
+            <button type="button" class="opt-btn selected" data-val="std" onclick="pick('clean-struct-group', this, calcCleaning)">일반 아파트·오피스텔</button>
+            <button type="button" class="opt-btn" data-val="wide" onclick="pick('clean-struct-group', this, calcCleaning)">베란다 2개+ / 복층 / 확장</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>현장 추가금 위험 항목 (해당 시 체크)</label></div>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" id="chk-sticker" onchange="calcCleaning()" />보양지·스티커·단열 시트지·뽁뽁이 자국 있음</label>
+            <label class="check-item"><input type="checkbox" id="chk-mold" onchange="calcCleaning()" />욕실·베란다 곰팡이 또는 니코틴·반려동물 오염 심함</label>
+            <label class="check-item"><input type="checkbox" id="chk-builtin" onchange="calcCleaning()" />빌트인 가전(오븐·식세기·에어컨) 내부 청소 희망</label>
+            <label class="check-item"><input type="checkbox" id="chk-ext" onchange="calcCleaning()" />바깥쪽 외창 유리까지 청소 희망</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>청소 예정일</label></div>
+          <div class="btn-group two" id="clean-date-group">
+            <button type="button" class="opt-btn selected" data-val="within60" onclick="pick('clean-date-group', this, calcCleaning)">60일 이내 확정</button>
+            <button type="button" class="opt-btn" data-val="over60" onclick="pick('clean-date-group', this, calcCleaning)">60일 이후 (아직 여유)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card result-card">
+        <div class="result-top">
+          <div class="result-sub" id="clean-result-sub">34평 · 신축 첫 입주 기준 2026 적정 실지출 범위</div>
+          <div class="price-main" id="clean-price-range">41만 ~ 52만 원</div>
+          <div class="meta-grid">
+            <div class="meta-box"><span>권장 투입 인원</span><strong id="clean-crew">3~4명</strong></div>
+            <div class="meta-box"><span>예상 작업 시간</span><strong id="clean-hours">약 5~6시간</strong></div>
+          </div>
+        </div>
+
+        <div id="clean-risk-box" class="risk-box risk-low"></div>
+
+        <div class="sms-box">
+          <div class="sms-header">
+            <span>계약 전 업체에 보낼 맞춤 확인 문자</span>
+            <button type="button" class="copy-btn" id="copy-clean-btn" onclick="copyText('clean-sms-text', 'copy-clean-btn')">문자 복사</button>
+          </div>
+          <pre class="sms-text" id="clean-sms-text"></pre>
+        </div>
+
+        <div class="cta-area" id="clean-cta-area"></div>
+      </div>
+    </div>
+
+    <!-- 포장이사·소형이사 패널 -->
+    <div id="panel-moving" class="hidden">
+      <div class="card">
+        <div class="field">
+          <div class="label-row"><label>이사 유형</label></div>
+          <div class="btn-group two" id="move-type-group">
+            <button type="button" class="opt-btn selected" data-val="home" onclick="pick('move-type-group', this, updateMoveOptions)">가정 포장이사 (20평대+)</button>
+            <button type="button" class="opt-btn" data-val="small" onclick="pick('move-type-group', this, updateMoveOptions)">원룸·투룸 소형이사</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>짐 양 / 평형 기준</label></div>
+          <div class="btn-group" id="move-size-group">
+            <button type="button" class="opt-btn" data-val="s1" onclick="pick('move-size-group', this, calcMoving)">20평대 (2.5~5톤)</button>
+            <button type="button" class="opt-btn selected" data-val="s2" onclick="pick('move-size-group', this, calcMoving)">30평대 (5톤)</button>
+            <button type="button" class="opt-btn" data-val="s3" onclick="pick('move-size-group', this, calcMoving)">40평대+ (6톤+)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>이사 날짜</label></div>
+          <div class="btn-group two" id="move-day-group">
+            <button type="button" class="opt-btn selected" data-val="weekday" onclick="pick('move-day-group', this, calcMoving)">평일 (일반)</button>
+            <button type="button" class="opt-btn" data-val="peak" onclick="pick('move-day-group', this, calcMoving)">주말 · 손없는 날 · 월말</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>운반 환경</label></div>
+          <div class="btn-group two" id="move-ladder-group">
+            <button type="button" class="opt-btn selected" data-val="elev" onclick="pick('move-ladder-group', this, calcMoving)">엘리베이터 작업</button>
+            <button type="button" class="opt-btn" data-val="ladder" onclick="pick('move-ladder-group', this, calcMoving)">사다리차 필요</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>이사 예정일</label></div>
+          <div class="btn-group two" id="move-date-group">
+            <button type="button" class="opt-btn selected" data-val="within" onclick="pick('move-date-group', this, calcMoving)" id="move-cutoff-yes">60일 이내 확정</button>
+            <button type="button" class="opt-btn" data-val="over" onclick="pick('move-date-group', this, calcMoving)" id="move-cutoff-no">60일 이후 (아직 여유)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card result-card">
+        <div class="result-top">
+          <div class="result-sub" id="move-result-sub">30평대 포장이사 · 평일 기준 적정 시세</div>
+          <div class="price-main" id="move-price-range">110만 ~ 165만 원</div>
+          <div class="meta-grid">
+            <div class="meta-box"><span>적합 비교 경로</span><strong id="move-route-label">포장이사 비교</strong></div>
+            <div class="meta-box"><span>접수 가능 일정</span><strong id="move-cutoff-label">이사일 60일 이내</strong></div>
+          </div>
+        </div>
+
+        <div id="move-risk-box" class="risk-box risk-low"></div>
+
+        <div class="sms-box">
+          <div class="sms-header">
+            <span>이사 계약 전 필수 확인 문자</span>
+            <button type="button" class="copy-btn" id="copy-move-btn" onclick="copyText('move-sms-text', 'copy-move-btn')">문자 복사</button>
+          </div>
+          <pre class="sms-text" id="move-sms-text"></pre>
+        </div>
+
+        <div class="cta-area" id="move-cta-area"></div>
+      </div>
+    </div>
+
+    <div class="guide-links">
+      관련 상세 정리 보기:<br />
+      <a href="https://pilotstackguide.com/isa-guide-hub/posts/move-in-cleaning-extra-fee-defense-guide.html">입주청소 추가요금 방어 계약법</a>
+      <a href="https://pilotstackguide.com/isa-guide-hub/">전체 이사·청소 가이드 허브</a>
+    </div>
+  </div>
+
+  <script>
+    // 기본 안전 폴백(isa-guide-hub 페이지) -> 로드 직후 site_config.json의 실제 디비디비딥 링크로 자동 교체됨
+    const CAMPAIGN_LINKS = {
+      modooclean: "https://pilotstackguide.com/isa-guide-hub/posts/move-in-cleaning-extra-fee-defense-guide.html",
+      modoo24: "https://pilotstackguide.com/isa-guide-hub/posts/moving-quote-checklist-60days.html",
+      yongdal24: "https://pilotstackguide.com/isa-guide-hub/posts/oneroom-tworoom-small-moving-guide.html"
+    };
+
+    async function syncCampaignLinksFromConfig() {
+      const configUrls = [
+        "https://raw.githubusercontent.com/gojaehyeon30-source/isa-guide-hub/main/data/site_config.json",
+        "https://raw.githubusercontent.com/gojaehyeon30-source/isa-guide-hub/master/data/site_config.json"
+      ];
+      for (const url of configUrls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const c = data && data.campaigns ? data.campaigns : null;
+          if (!c) continue;
+          if (c.modooclean && typeof c.modooclean.url === "string" && c.modooclean.url.startsWith("http")) {
+            CAMPAIGN_LINKS.modooclean = c.modooclean.url;
+          }
+          if (c.modoo24 && typeof c.modoo24.url === "string" && c.modoo24.url.startsWith("http")) {
+            CAMPAIGN_LINKS.modoo24 = c.modoo24.url;
+          }
+          if (c.yongdal24 && typeof c.yongdal24.url === "string" && c.yongdal24.url.startsWith("http")) {
+            CAMPAIGN_LINKS.yongdal24 = c.yongdal24.url;
+          }
+          calcCleaning();
+          calcMoving();
+          break;
+        } catch (e) {
+          // 통신 실패 시 폴백 링크 유지
+        }
+      }
+    }
+
+    function getVal(groupId) {
+      const btn = document.querySelector("#" + groupId + " .opt-btn.selected");
+      return btn ? btn.dataset.val : "";
+    }
+
+    function pick(groupId, el, callback) {
+      document.querySelectorAll("#" + groupId + " .opt-btn").forEach(b => b.classList.remove("selected"));
+      el.classList.add("selected");
+      if (callback) callback();
+    }
+
+    function switchTab(tab) {
+      const isClean = tab === "cleaning";
+      document.getElementById("tab-cleaning").classList.toggle("active", isClean);
+      document.getElementById("tab-moving").classList.toggle("active", !isClean);
+      document.getElementById("panel-cleaning").classList.toggle("hidden", !isClean);
+      document.getElementById("panel-moving").classList.toggle("hidden", isClean);
+    }
+
+    function calcCleaning() {
+      const p = parseInt(document.getElementById("clean-pyeong").value, 10);
+      const cond = getVal("clean-cond-group");
+      const struct = getVal("clean-struct-group");
+      const dateStatus = getVal("clean-date-group");
+
+      const sticker = document.getElementById("chk-sticker").checked;
+      const mold = document.getElementById("chk-mold").checked;
+      const builtin = document.getElementById("chk-builtin").checked;
+      const ext = document.getElementById("chk-ext").checked;
+
+      document.getElementById("clean-pyeong-label").textContent = p + "평";
+
+      let minP, maxP;
+      if (p <= 15) {
+        minP = 20; maxP = 28;
+      } else if (p <= 25) {
+        minP = Math.round(p * 1.15);
+        maxP = Math.round(p * 1.45);
+      } else if (p <= 35) {
+        minP = Math.round(p * 1.2);
+        maxP = Math.round(p * 1.52);
+      } else {
+        minP = Math.round(p * 1.25);
+        maxP = Math.round(p * 1.6);
+      }
+
+      let condText = "신축 첫 입주";
+      if (cond === "mid") { minP += 3; maxP += 5; condText = "구축 (5~10년)"; }
+      if (cond === "old") { minP += 5; maxP += 10; condText = "구축 (10년 이상)"; }
+      if (struct === "wide") { minP += 2; maxP += 4; }
+
+      let crew = "3~4명", hours = "약 5~6시간";
+      if (p <= 19) { crew = "2명"; hours = "약 3~4시간"; }
+      else if (p <= 28) { crew = "2~3명"; hours = "약 4~5시간"; }
+      else if (p >= 39) { crew = "4~5명"; hours = "약 6~7시간"; }
+
+      let riskScore = 0;
+      let extraMin = 0, extraMax = 0;
+      let riskNotes = [];
+      let extraSms = [];
+
+      if (sticker) {
+        riskScore += 1; extraMin += 3; extraMax += 8;
+        riskNotes.push("스티커·보양지·시트지 제거(창당 3~5만 원 요구 빈번)");
+        extraSms.push("보양지·시트지·스티커 제거");
+      }
+      if (mold) {
+        riskScore += 2; extraMin += 5; extraMax += 12;
+        riskNotes.push("곰팡이·특수 오염 약품 처리(5~12만 원 추가 빈번)");
+        extraSms.push("욕실·베란다 곰팡이 및 특수 오염 제거");
+      }
+      if (builtin) {
+        riskScore += 1; extraMin += 3; extraMax += 8;
+        riskNotes.push("빌트인 가전 내부 청소(품목당 3~5만 원 별도)");
+        extraSms.push("빌트인 가전 내부 청소");
+      }
+      if (ext) {
+        riskScore += 2; extraMin += 5; extraMax += 15;
+        riskNotes.push("외창은 고층 안전상 기본 제외(별도 외창 전문 의뢰 권장)");
+        extraSms.push("내부 이중창·발코니 창틀 범위");
+      }
+
+      document.getElementById("clean-result-sub").textContent = p + "평 · " + condText + " 기준 2026 적정 실지출 범위";
+      document.getElementById("clean-price-range").textContent = minP + "만 ~ " + maxP + "만 원";
+      document.getElementById("clean-crew").textContent = crew;
+      document.getElementById("clean-hours").textContent = hours;
+
+      const riskBox = document.getElementById("clean-risk-box");
+      if (riskScore === 0) {
+        riskBox.className = "risk-box risk-low";
+        riskBox.innerHTML = "<strong>현장 추가금 위험도: 낮음</strong>별도 특수 오염이 없다면 위 적정가(" + minP + "~" + maxP + "만 원) 안에서 마무리되는 것이 정상입니다. 이보다 지나치게 낮은 20만 원대 저가 견적은 당일 현장 재견적 확률이 높으니 주의하세요.";
+      } else if (riskScore <= 2) {
+        riskBox.className = "risk-box risk-mid";
+        riskBox.innerHTML = "<strong>현장 추가금 위험도: 주의 (예상 +" + extraMin + "~" + extraMax + "만 원)</strong>" + riskNotes.join(" / ") + ". 반드시 예약 전 해당 부위 사진을 보내고 추가금 유무를 문자로 확정하세요.";
+      } else {
+        riskBox.className = "risk-box risk-high";
+        riskBox.innerHTML = "<strong>현장 추가금 위험도: 높음 (예상 +" + extraMin + "~" + extraMax + "만 원)</strong>" + riskNotes.join(" / ") + ". 사전 협의 없이 예약하면 당일 현장에서 견적이 크게 뛸 수 있는 조건입니다.";
+      }
+
+      const smsExtraLine = extraSms.length > 0
+        ? "\n2) 특히 [" + extraSms.join(", ") + "] 항목이 기본 포함인지, 별도 비용이라면 정확한 단가가 얼마인지 알려주세요."
+        : "\n2) 창틀 레일, 배수구, 등기구 커버, 서랍장 탈거 청소가 기본 포함인지 문자로 정리 부탁드립니다.";
+
+      document.getElementById("clean-sms-text").textContent =
+        "안녕하세요. " + p + "평(" + condText + ") 입주청소 예약 전 확인 부탁드립니다.\n" +
+        "1) 안내해주신 총 견적(부가세 포함) 외에 현장 추가금이 발생하는 조건을 미리 알려주세요." +
+        smsExtraLine + "\n" +
+        "3) 당일 현장 판단으로 추가 비용이 필요할 경우, 작업 전 사전 동의 없이는 진행하지 않는 조건으로 예약하겠습니다.";
+
+      const ctaArea = document.getElementById("clean-cta-area");
+      if (dateStatus === "within60") {
+        ctaArea.innerHTML =
+          '<a class="cta-btn" href="' + CAMPAIGN_LINKS.modooclean + '" target="_blank" rel="noopener noreferrer">위 기준(' + minP + '~' + maxP + '만 원)으로 정찰 비교 견적 확인하기 &rarr;</a>' +
+          '<p class="cta-note">최소 2~3곳 비교 후 위 확인 문자에 명확히 답하는 업체를 고르는 것이 가장 안전합니다.</p>';
+      } else {
+        ctaArea.innerHTML =
+          '<div class="cutoff-box"><strong>안내:</strong> 청소 예정일이 60일 넘게 남은 경우 대부분 업체에서 정확한 팀 배정과 단가 확정이 보류됩니다. 먼저 위 문자 특약만 메모장에 저장해 두시고, 입주 1~2개월 전(60일 이내) 시점에 비교 견적을 받아보세요.</div>';
+      }
+    }
+
+    function updateMoveOptions() {
+      const mType = getVal("move-type-group");
+      const sizeGroup = document.getElementById("move-size-group");
+      if (mType === "small") {
+        sizeGroup.innerHTML =
+          '<button type="button" class="opt-btn selected" data-val="sm1" onclick="pick(\'move-size-group\', this, calcMoving)">용달·반포장 (1톤 이하)</button>' +
+          '<button type="button" class="opt-btn" data-val="sm2" onclick="pick(\'move-size-group\', this, calcMoving)">원룸 포장 (1~1.5톤)</button>' +
+          '<button type="button" class="opt-btn" data-val="sm3" onclick="pick(\'move-size-group\', this, calcMoving)">투룸 포장 (2~2.5톤)</button>';
+        document.getElementById("move-cutoff-yes").textContent = "90일 이내 확정";
+        document.getElementById("move-cutoff-no").textContent = "90일 이후 (아직 여유)";
+      } else {
+        sizeGroup.innerHTML =
+          '<button type="button" class="opt-btn" data-val="s1" onclick="pick(\'move-size-group\', this, calcMoving)">20평대 (2.5~5톤)</button>' +
+          '<button type="button" class="opt-btn selected" data-val="s2" onclick="pick(\'move-size-group\', this, calcMoving)">30평대 (5톤)</button>' +
+          '<button type="button" class="opt-btn" data-val="s3" onclick="pick(\'move-size-group\', this, calcMoving)">40평대+ (6톤+)</button>';
+        document.getElementById("move-cutoff-yes").textContent = "60일 이내 확정";
+        document.getElementById("move-cutoff-no").textContent = "60일 이후 (아직 여유)";
+      }
+      calcMoving();
+    }
+
+    function calcMoving() {
+      const mType = getVal("move-type-group");
+      const size = getVal("move-size-group");
+      const day = getVal("move-day-group");
+      const ladder = getVal("move-ladder-group");
+      const dateStatus = getVal("move-date-group");
+
+      let minP = 110, maxP = 165, sizeLabel = "30평대 포장이사";
+      if (mType === "small") {
+        if (size === "sm1") { minP = 15; maxP = 28; sizeLabel = "1톤 이하 반포장·용달이사"; }
+        else if (size === "sm2") { minP = 35; maxP = 55; sizeLabel = "원룸 소형 포장이사"; }
+        else { minP = 55; maxP = 85; sizeLabel = "투룸 소형 포장이사"; }
+      } else {
+        if (size === "s1") { minP = 85; maxP = 135; sizeLabel = "20평대 가정 포장이사"; }
+        else if (size === "s2") { minP = 110; maxP = 165; sizeLabel = "30평대 가정 포장이사"; }
+        else { minP = 150; maxP = 220; sizeLabel = "40평대 이상 가정 포장이사"; }
+      }
+
+      if (day === "peak") {
+        minP += (mType === "small" ? 5 : 20);
+        maxP += (mType === "small" ? 15 : 35);
+      }
+      if (ladder === "ladder") {
+        minP += 12;
+        maxP += 24;
+      }
+
+      const dayText = day === "peak" ? "성수기(주말·손없는 날·월말)" : "평일";
+      const ladderText = ladder === "ladder" ? "사다리차 포함" : "엘리베이터 기준";
+      const cutoffDays = mType === "small" ? 90 : 60;
+
+      document.getElementById("move-result-sub").textContent = sizeLabel + " · " + dayText + " · " + ladderText;
+      document.getElementById("move-price-range").textContent = minP + "만 ~ " + maxP + "만 원";
+      document.getElementById("move-route-label").textContent = mType === "small" ? "원룸·소형이사 전용" : "가정 포장이사 비교";
+      document.getElementById("move-cutoff-label").textContent = "이사일 " + cutoffDays + "일 이내";
+
+      const riskBox = document.getElementById("move-risk-box");
+      if (day === "peak" || ladder === "ladder") {
+        riskBox.className = "risk-box risk-mid";
+        riskBox.innerHTML = "<strong>비용 변동 주의 구간</strong>" +
+          (day === "peak" ? "손없는 날·월말·주말은 평일 대비 20~30% 이상 높게 형성됩니다. " : "") +
+          (ladder === "ladder" ? "사다리차는 출발지·도착지 각각 별도 과금되며 층수에 따라 단가가 달라지니 견적서에 포함 여부를 꼭 구분하세요." : "");
+      } else {
+        riskBox.className = "risk-box risk-low";
+        riskBox.innerHTML = "<strong>비교적 안정적인 조건</strong>평일·엘리베이터 조건은 추가 할증 요소가 적습니다. 다만 방문(또는 영상) 견적 없이 전화로만 부른 저가 금액은 당일 짐 초과 추가금이 생길 수 있습니다.";
+      }
+
+      document.getElementById("move-sms-text").textContent =
+        "안녕하세요. " + sizeLabel + "(" + dayText + ") 견적 확인 부탁드립니다.\n" +
+        "1) 안내받은 금액에 인건비·차량비·" + (ladder === "ladder" ? "출발/도착 사다리차 비용" : "엘리베이터 사용 시 추가비 여부") + "이 모두 포함되어 있나요?\n" +
+        "2) 당일 식대·수고비나 별도 분해조립(에어컨·붙박이장·벽걸이TV) 추가 비용 기준을 미리 알려주세요.\n" +
+        "3) 적재물 배상책임보험 가입 여부와 정식 계약서 발행이 가능한지 확인 부탁드립니다.";
+
+      const ctaArea = document.getElementById("move-cta-area");
+      const link = mType === "small" ? CAMPAIGN_LINKS.yongdal24 : CAMPAIGN_LINKS.modoo24;
+      if (dateStatus === "within") {
+        ctaArea.innerHTML =
+          '<a class="cta-btn" href="' + link + '" target="_blank" rel="noopener noreferrer">위 기준(' + minP + '~' + maxP + '만 원)으로 ' + (mType === "small" ? "소형이사" : "포장이사") + ' 견적 비교하기 &rarr;</a>' +
+          '<p class="cta-note">' + (mType === "small" ? "단순 화물·짐 1~2개 운반이 아닌 실제 원룸·투룸 이사 기준 비교입니다." : "방문 또는 상세 견적을 최소 2~3곳 비교해 계약서에 옵션을 명시하세요.") + '</p>';
+      } else {
+        ctaArea.innerHTML =
+          '<div class="cutoff-box"><strong>안내:</strong> 이사 예정일이 ' + cutoffDays + '일 넘게 남은 경우 정확한 차량 배정과 견적 확정이 어렵습니다. 위 확인 문자를 저장해 두고 이사 ' + cutoffDays + '일 이내 시점에 비교 견적을 받아보세요.</div>';
+      }
+    }
+
+    function copyText(preId, btnId) {
+      const text = document.getElementById(preId).textContent;
+      const btn = document.getElementById(btnId);
+      const done = () => {
+        btn.textContent = "복사 완료!";
+        btn.classList.add("copied");
+        setTimeout(() => {
+          btn.textContent = "문자 복사";
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (callback) callback();
+    }
+
+    // URL 파라미터(?tab=moving) 지원, 초기 계산 후 site_config.json에서 디비디비딥 링크 자동 동기화
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "moving") switchTab("moving");
+    calcCleaning();
+    calcMoving();
+    syncCampaignLinksFromConfig();
+  </script>
+</body>
+</html>
