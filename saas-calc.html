@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-67N2BXK19B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-67N2BXK19B');
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow" />
+  <title>2026 B2B SaaS Stack Cost Calculator: Zapier vs Make &amp; HubSpot vs Pipedrive</title>
+  <meta name="description" content="Estimate annual savings when comparing Zapier vs Make automation tiers or HubSpot vs a modular Pipedrive + Make CRM stack for lean B2B teams." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://pilotstackguide.com/saas-calc.html" />
+  <meta property="og:title" content="B2B SaaS Stack Cost &amp; Savings Calculator (2026)" />
+  <meta property="og:description" content="Compare annual automation and CRM costs in 15 seconds and copy a ready-to-share budget summary for your team." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --navy: #0f172a;
+      --note-bg: #f1f5f9;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 14px 52px;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .disclosure {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--note-bg);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    header {
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    header h1 {
+      font-size: 23px;
+      margin: 0 0 6px;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    header p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+    .field {
+      margin-bottom: 18px;
+    }
+    .field:last-child {
+      margin-bottom: 0;
+    }
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .label-row label {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .val-badge {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .btn-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .btn-group.two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .opt-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      line-height: 1.3;
+    }
+    .opt-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .result-card {
+      border: 1.5px solid #cbd5e1;
+    }
+    .result-head {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+    .result-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .savings-main {
+      font-size: 27px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .compare-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 12px;
+    }
+    .compare-box.winner {
+      background: var(--accent-soft);
+      border-color: #99f6e4;
+    }
+    .compare-box .vendor {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .compare-box.winner .vendor {
+      color: var(--accent);
+    }
+    .compare-box .price {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .compare-box .tier-note {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+    .insight-box {
+      background: var(--note-bg);
+      color: #1e293b;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .insight-box.warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+    .insight-box strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+    .pitch-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .pitch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pitch-head span {
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .copy-btn {
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn.copied {
+      background: var(--accent);
+      color: #fff;
+    }
+    .pitch-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .cta-area {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--navy);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .cta-btn:hover {
+      background: #1e293b;
+    }
+    .cta-alt {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+    .cta-alt a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .footnote {
+      font-size: 11.5px;
+      color: #64748b;
+      margin-top: 10px;
+      line-height: 1.45;
+    }
+    .guide-links {
+      padding: 6px 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .guide-links a {
+      color: #334155;
+      text-decoration: underline;
+      display: inline-block;
+      margin-right: 14px;
+      margin-top: 4px;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="disclosure">
+      <strong>FTC Disclosure:</strong> Independent pricing estimator using illustrative annual-billed published tiers. We may earn a commission if you sign up through partner links below, at no extra cost to you.
+    </div>
+
+    <header>
+      <span class="eyebrow">StackPilot Guide · Free Tool</span>
+      <h1>B2B SaaS Stack Cost Calculator</h1>
+      <p>Estimate annual software spend across Zapier vs Make and HubSpot vs a modular Pipedrive + Make stack.</p>
+    </header>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-auto" onclick="switchTab('automation', true)">Zapier vs Make</button>
+      <button type="button" class="tab-btn" id="tab-crm" onclick="switchTab('crm', true)">HubSpot vs Pipedrive</button>
+    </div>
+
+    <!-- Automation Panel -->
+    <div id="panel-auto">
+      <div class="card">
+        <div class="field">
+          <div class="label-row">
+            <label for="auto-tasks">Monthly Zapier-Equivalent Tasks</label>
+            <span class="val-badge" id="auto-tasks-label">10,000 / mo</span>
+          </div>
+          <input type="range" id="auto-tasks" min="2000" max="100000" step="2000" value="10000" oninput="calcAutomation()" />
+          <div class="range-ticks">
+            <span>2k</span>
+            <span>25k</span>
+            <span>50k</span>
+            <span>75k</span>
+            <span>100k</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>Typical Workflow Complexity</label></div>
+          <div class="btn-group" id="auto-comp-group">
+            <button type="button" class="opt-btn" data-val="simple" onclick="pick('auto-comp-group', this, calcAutomation)">Simple<br />(2–3 steps)</button>
+            <button type="button" class="opt-btn selected" data-val="multi" onclick="pick('auto-comp-group', this, calcAutomation)">Multi-Step<br />(4–7 steps)</button>
+            <button type="button" class="opt-btn" data-val="complex" onclick="pick('auto-comp-group', this, calcAutomation)">Complex / AI<br />(8+ steps)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>Team Priority</label></div>
+          <div class="btn-group two" id="auto-prio-group">
+            <button type="button" class="opt-btn selected" data-val="cost" onclick="pick('auto-prio-group', this, calcAutomation)">Lowest Cost &amp; Custom Logic</button>
+            <button type="button" class="opt-btn" data-val="speed" onclick="pick('auto-prio-group', this, calcAutomation)">Fastest Setup (Non-Tech)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card result-card">
+        <div class="result-head">
+          <div class="result-sub" id="auto-result-sub">Estimated annual billing (10,000 tasks &asymp; 15,000 Make ops)</div>
+          <div class="savings-main" id="auto-savings">Save ~$1,200 / yr</div>
+          <div class="compare-grid">
+            <div class="compare-box" id="box-zapier">
+              <span class="vendor">Zapier (Pro Est.)</span>
+              <span class="price" id="zapier-yr">$1,548/yr</span>
+              <span class="tier-note" id="zapier-note">~$129/mo · 10k tasks tier</span>
+            </div>
+            <div class="compare-box winner" id="box-make">
+              <span class="vendor">Make (Est.)</span>
+              <span class="price" id="make-yr">$348/yr</span>
+              <span class="tier-note" id="make-note">~$29/mo · 20k ops tier</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" id="auto-insight"></div>
+
+        <div class="pitch-box">
+          <div class="pitch-head">
+            <span>Shareable Slack / Email Budget Summary</span>
+            <button type="button" class="copy-btn" id="copy-auto-btn" onclick="copySummary('auto-pitch', 'copy-auto-btn', 'automation')">Copy Summary</button>
+          </div>
+          <pre class="pitch-text" id="auto-pitch"></pre>
+        </div>
+
+        <div class="cta-area" id="auto-cta"></div>
+      </div>
+    </div>
+
+    <!-- CRM Panel -->
+    <div id="panel-crm" class="hidden">
+      <div class="card">
+        <div class="field">
+          <div class="label-row">
+            <label for="crm-seats">Paid Sales / Core Users</label>
+            <span class="val-badge" id="crm-seats-label">5 seats</span>
+          </div>
+          <input type="range" id="crm-seats" min="2" max="25" step="1" value="5" oninput="calcCrm()" />
+          <div class="range-ticks">
+            <span>2</span>
+            <span>8</span>
+            <span>15</span>
+            <span>20</span>
+            <span>25</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>Marketing Contacts Tier</label></div>
+          <div class="btn-group" id="crm-contacts-group">
+            <button type="button" class="opt-btn" data-val="1k" onclick="pick('crm-contacts-group', this, calcCrm)">Up to 1,000</button>
+            <button type="button" class="opt-btn selected" data-val="5k" onclick="pick('crm-contacts-group', this, calcCrm)">2,000 – 5,000</button>
+            <button type="button" class="opt-btn" data-val="10k" onclick="pick('crm-contacts-group', this, calcCrm)">10,000+</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><label>Required Feature Depth</label></div>
+          <div class="btn-group" id="crm-tier-group">
+            <button type="button" class="opt-btn" data-val="starter" onclick="pick('crm-tier-group', this, calcCrm)">Starter<br />(Basic CRM)</button>
+            <button type="button" class="opt-btn selected" data-val="sales_pro" onclick="pick('crm-tier-group', this, calcCrm)">Sales Pro<br />(Sequences)</button>
+            <button type="button" class="opt-btn" data-val="full_pro" onclick="pick('crm-tier-group', this, calcCrm)">Full Pro<br />(Sales + Mktg)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="check-item">
+            <input type="checkbox" id="chk-notion" onchange="calcCrm()" />
+            Add Notion Plus (~$10/seat/mo) to the modular stack for playbooks &amp; deal rooms
+          </label>
+        </div>
+      </div>
+
+      <div class="card result-card">
+        <div class="result-head">
+          <div class="result-sub" id="crm-result-sub">5 seats · 2,000–5,000 contacts · Sales Pro depth</div>
+          <div class="savings-main" id="crm-savings">Save ~$3,252 / yr</div>
+          <div class="compare-grid">
+            <div class="compare-box" id="box-hubspot">
+              <span class="vendor">HubSpot (Est.)</span>
+              <span class="price" id="hubspot-yr">$5,940/yr</span>
+              <span class="tier-note" id="hubspot-note">~$495/mo recurring</span>
+            </div>
+            <div class="compare-box winner" id="box-modular">
+              <span class="vendor" id="modular-vendor">Pipedrive + Make</span>
+              <span class="price" id="modular-yr">$2,688/yr</span>
+              <span class="tier-note" id="modular-note">~$224/mo recurring</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box" id="crm-insight"></div>
+
+        <div class="pitch-box">
+          <div class="pitch-head">
+            <span>Shareable Slack / Email Budget Summary</span>
+            <button type="button" class="copy-btn" id="copy-crm-btn" onclick="copySummary('crm-pitch', 'copy-crm-btn', 'crm')">Copy Summary</button>
+          </div>
+          <pre class="pitch-text" id="crm-pitch"></pre>
+        </div>
+
+        <div class="cta-area" id="crm-cta"></div>
+      </div>
+    </div>
+
+    <div class="guide-links">
+      Related independent guides:<br />
+      <a href="https://pilotstackguide.com/stackpilot-hub/posts/hubspot-vs-pipedrive-make-lean-sales-stack-2026.html">HubSpot vs Pipedrive + Make</a>
+      <a href="https://pilotstackguide.com/stackpilot-hub/posts/best-pardot-alternatives-for-smbs-2026.html">7 Best Pardot Alternatives</a>
+      <a href="https://pilotstackguide.com/stackpilot-hub/">All SaaS Guides</a>
+    </div>
+  </div>
+
+  <script>
+    function trackEvent(eventName, params) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, Object.assign({ transport_type: "beacon" }, params || {}));
+      }
+    }
+
+    // Safe fallbacks -> automatically synced from stackpilot-hub/data/site_config.json on load
+    const TOOL_LINKS = {
+      make: "https://pilotstackguide.com/stackpilot-hub/",
+      zapier: "https://pilotstackguide.com/stackpilot-hub/",
+      pipedrive: "https://pilotstackguide.com/stackpilot-hub/posts/hubspot-vs-pipedrive-make-lean-sales-stack-2026.html",
+      hubspot: "https://pilotstackguide.com/stackpilot-hub/posts/hubspot-vs-pipedrive-make-lean-sales-stack-2026.html",
+      notion: "https://pilotstackguide.com/stackpilot-hub/"
+    };
+
+    async function syncToolsFromConfig() {
+      const urls = [
+        "https://raw.githubusercontent.com/gojaehyeon30-source/stackpilot-hub/main/data/site_config.json",
+        "https://raw.githubusercontent.com/gojaehyeon30-source/stackpilot-hub/master/data/site_config.json"
+      ];
+      for (const url of urls) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const tools = data && data.tools ? data.tools : null;
+          if (!tools) continue;
+          Object.keys(TOOL_LINKS).forEach(function(k) {
+            if (tools[k] && typeof tools[k].url === "string" && tools[k].url.startsWith("http")) {
+              TOOL_LINKS[k] = tools[k].url;
+            }
+          });
+          calcAutomation();
+          calcCrm();
+          break;
+        } catch (e) {
+          // Keep safe fallback URLs
+        }
+      }
+    }
+
+    function fmt(n) {
+      return "$" + Math.abs(Math.round(n)).toLocaleString("en-US");
+    }
+
+    function getVal(groupId) {
+      const btn = document.querySelector("#" + groupId + " .opt-btn.selected");
+      return btn ? btn.dataset.val : "";
+    }
+
+    function pick(groupId, el, cb) {
+      document.querySelectorAll("#" + groupId + " .opt-btn").forEach(function(b) {
+        b.classList.remove("selected");
+      });
+      el.classList.add("selected");
+      if (cb) cb();
+    }
+
+    function switchTab(tab, fromUser) {
+      const isAuto = tab === "automation";
+      document.getElementById("tab-auto").classList.toggle("active", isAuto);
+      document.getElementById("tab-crm").classList.toggle("active", !isAuto);
+      document.getElementById("panel-auto").classList.toggle("hidden", !isAuto);
+      document.getElementById("panel-crm").classList.toggle("hidden", isAuto);
+      if (fromUser) trackEvent("saas_tab_switch", { tab: tab });
+    }
+
+    function getZapierTier(tasks) {
+      if (tasks <= 2000) return { mo: 49, label: "2k tasks tier" };
+      if (tasks <= 5000) return { mo: 89, label: "5k tasks tier" };
+      if (tasks <= 10000) return { mo: 129, label: "10k tasks tier" };
+      if (tasks <= 20000) return { mo: 189, label: "20k tasks tier" };
+      if (tasks <= 50000) return { mo: 339, label: "50k tasks tier" };
+      return { mo: 539, label: "100k tasks tier" };
+    }
+
+    function getMakeTier(ops, isPro) {
+      const plan = isPro ? "Pro" : "Core";
+      if (ops <= 10000) return { mo: isPro ? 16 : 9, label: plan + " · 10k ops" };
+      if (ops <= 20000) return { mo: isPro ? 29 : 18, label: plan + " · 20k ops" };
+      if (ops <= 40000) return { mo: isPro ? 53 : 34, label: plan + " · 40k ops" };
+      if (ops <= 80000) return { mo: isPro ? 99 : 64, label: plan + " · 80k ops" };
+      if (ops <= 120000) return { mo: isPro ? 145 : 94, label: plan + " · 120k ops" };
+      if (ops <= 160000) return { mo: isPro ? 189 : 124, label: plan + " · 160k ops" };
+      return { mo: isPro ? 235 : 154, label: plan + " · 200k ops" };
+    }
+
+    function calcAutomation() {
+      const tasks = parseInt(document.getElementById("auto-tasks").value, 10);
+      const comp = getVal("auto-comp-group");
+      const prio = getVal("auto-prio-group");
+
+      document.getElementById("auto-tasks-label").textContent = tasks.toLocaleString("en-US") + " / mo";
+
+      let mult = 1.5;
+      let compLabel = "multi-step";
+      if (comp === "simple") { mult = 1.3; compLabel = "simple"; }
+      if (comp === "complex") { mult = 1.7; compLabel = "complex/AI"; }
+
+      const estOps = Math.ceil((tasks * mult) / 1000) * 1000;
+      const z = getZapierTier(tasks);
+      const m = getMakeTier(estOps, comp !== "simple");
+
+      const zYr = z.mo * 12;
+      const mYr = m.mo * 12;
+      const diff = zYr - mYr;
+      const pct = zYr > 0 ? Math.round((diff / zYr) * 100) : 0;
+
+      document.getElementById("auto-result-sub").textContent =
+        "Annual billing estimate (" + tasks.toLocaleString("en-US") + " tasks ≈ " + estOps.toLocaleString("en-US") + " Make ops/mo)";
+      document.getElementById("zapier-yr").textContent = fmt(zYr) + "/yr";
+      document.getElementById("zapier-note").textContent = "~" + fmt(z.mo) + "/mo · " + z.label;
+      document.getElementById("make-yr").textContent = fmt(mYr) + "/yr";
+      document.getElementById("make-note").textContent = "~" + fmt(m.mo) + "/mo · " + m.label;
+
+      const preferZapier = diff <= 250 || (prio === "speed" && tasks <= 2000);
+      document.getElementById("box-make").classList.toggle("winner", !preferZapier);
+      document.getElementById("box-zapier").classList.toggle("winner", preferZapier);
+
+      if (diff > 0) {
+        document.getElementById("auto-savings").textContent = "Make saves ~" + fmt(diff) + " / yr (" + pct + "%)";
+      } else {
+        document.getElementById("auto-savings").textContent = "Zapier saves ~" + fmt(diff) + " / yr";
+      }
+
+      const insight = document.getElementById("auto-insight");
+      if (preferZapier) {
+        insight.className = "insight-box";
+        insight.innerHTML =
+          "<strong>Recommended Fit: Zapier</strong>At " + tasks.toLocaleString("en-US") + " tasks/month, the annual gap (~" + fmt(diff) + "/yr) is small enough that Zapier's larger plug-and-play app library and shorter onboarding time usually pay for themselves for non-technical teams.";
+      } else {
+        insight.className = "insight-box";
+        insight.innerHTML =
+          "<strong>Recommended Fit: Make</strong>Even after adjusting for Make counting triggers and helper modules (~" + mult + "x operations per Zapier task), running " + compLabel + " workflows on Make cuts estimated annual spend by ~" + fmt(diff) + ".";
+      }
+
+      document.getElementById("auto-pitch").textContent =
+        "Quick automation cost check (" + tasks.toLocaleString("en-US") + " " + compLabel + " tasks/mo):\n" +
+        "• Zapier (" + z.label + "): ~" + fmt(zYr) + "/yr (" + fmt(z.mo) + "/mo)\n" +
+        "• Make (" + m.label + ", incl. " + mult + "x op buffer): ~" + fmt(mYr) + "/yr (" + fmt(m.mo) + "/mo)\n" +
+        "• Est. difference: ~" + fmt(diff) + "/yr. Note: Make requires slightly more initial setup, while Zapier is fastest for non-technical editors.";
+
+      const primaryKey = preferZapier ? "zapier" : "make";
+      const altKey = preferZapier ? "make" : "zapier";
+      const primaryName = preferZapier ? "Zapier" : "Make";
+      const altName = preferZapier ? "Make" : "Zapier";
+
+      document.getElementById("auto-cta").innerHTML =
+        '<a class="cta-btn" href="' + TOOL_LINKS[primaryKey] + '" target="_blank" rel="noopener noreferrer nofollow" onclick="trackEvent(\'saas_affiliate_cta_click\', { tool: \'' + primaryKey + '\', tab: \'automation\', savings: ' + diff + ' })">Check Current ' + primaryName + ' Pricing &amp; Free Tier &rarr;</a>' +
+        '<p class="cta-alt">Prefer ' + altName + '? <a href="' + TOOL_LINKS[altKey] + '" target="_blank" rel="noopener noreferrer nofollow" onclick="trackEvent(\'saas_affiliate_cta_click\', { tool: \'' + altKey + '\', tab: \'automation\', savings: ' + diff + ' })">Compare ' + altName + ' plans here</a></p>' +
+        '<p class="footnote">Note: Figures are conservative estimates based on typical published annual tiers and exclude paid add-ons or custom enterprise quotes. Verify live pricing on each vendor\'s site.</p>';
+    }
+
+    function calcCrm() {
+      const seats = parseInt(document.getElementById("crm-seats").value, 10);
+      const contacts = getVal("crm-contacts-group");
+      const tier = getVal("crm-tier-group");
+      const addNotion = document.getElementById("chk-notion").checked;
+
+      document.getElementById("crm-seats-label").textContent = seats + " seats";
+
+      const contactLabel = contacts === "1k" ? "Up to 1,000 contacts" : (contacts === "5k" ? "2,000–5,000 contacts" : "10,000+ contacts");
+      let tierLabel = "Sales Pro depth";
+      let hsMo = 0, modMo = 0, onboardingNote = "";
+
+      if (tier === "starter") {
+        tierLabel = "Starter (basic CRM)";
+        const cAdd = contacts === "1k" ? 0 : (contacts === "5k" ? 45 : 135);
+        hsMo = seats * 20 + cAdd;
+        modMo = seats * 14 + 9;
+      } else if (tier === "sales_pro") {
+        tierLabel = "Sales Pro (sequences & workflows)";
+        const cAdd = contacts === "1k" ? 0 : (contacts === "5k" ? 45 : 135);
+        hsMo = seats * 90 + cAdd;
+        modMo = seats * 39 + 29;
+        onboardingNote = " HubSpot Sales Pro often requires a one-time onboarding fee (~$1,500) not included in the recurring total above.";
+      } else {
+        tierLabel = "Full Pro (Sales + Marketing automation)";
+        const cAdd = contacts === "1k" ? 0 : (contacts === "5k" ? 225 : 450);
+        const emailAdd = contacts === "1k" ? 16 : (contacts === "5k" ? 39 : 69);
+        hsMo = seats * 90 + 800 + cAdd;
+        modMo = seats * 49 + 29 + emailAdd;
+        onboardingNote = " HubSpot Marketing + Sales Pro typically carries mandatory one-time onboarding fees (~$3,000+ combined), widening year-one savings further.";
+      }
+
+      if (addNotion) modMo += seats * 10;
+
+      const hsYr = hsMo * 12;
+      const modYr = modMo * 12;
+      const diff = hsYr - modYr;
+      const pct = hsYr > 0 ? Math.round((Math.abs(diff) / Math.max(hsYr, modYr)) * 100) : 0;
+
+      const modName = addNotion ? "Pipedrive + Make + Notion" : "Pipedrive + Make";
+      document.getElementById("crm-result-sub").textContent = seats + " seats · " + contactLabel + " · " + tierLabel;
+      document.getElementById("modular-vendor").textContent = modName;
+      document.getElementById("hubspot-yr").textContent = fmt(hsYr) + "/yr";
+      document.getElementById("hubspot-note").textContent = "~" + fmt(hsMo) + "/mo recurring";
+      document.getElementById("modular-yr").textContent = fmt(modYr) + "/yr";
+      document.getElementById("modular-note").textContent = "~" + fmt(modMo) + "/mo recurring";
+
+      const hsWins = diff <= 200;
+      document.getElementById("box-hubspot").classList.toggle("winner", hsWins);
+      document.getElementById("box-modular").classList.toggle("winner", !hsWins);
+
+      if (diff > 200) {
+        document.getElementById("crm-savings").textContent = "Modular saves ~" + fmt(diff) + " / yr (" + pct + "%)";
+      } else if (diff < -100) {
+        document.getElementById("crm-savings").textContent = "HubSpot saves ~" + fmt(diff) + " / yr";
+      } else {
+        document.getElementById("crm-savings").textContent = "Roughly tied (~" + fmt(diff) + " / yr diff)";
+      }
+
+      const insight = document.getElementById("crm-insight");
+      if (hsWins) {
+        insight.className = "insight-box";
+        insight.innerHTML =
+          "<strong>Recommended Fit: HubSpot All-in-One</strong>At Starter depth for " + seats + " seats, HubSpot's single unified database costs about the same (or less) than stitching separate tools together. Re-evaluate before upgrading to Pro tiers.";
+      } else {
+        insight.className = "insight-box warn";
+        insight.innerHTML =
+          "<strong>Recommended Fit: " + modName + "</strong>HubSpot's pricing jumps sharply once you unlock Pro-level workflows and higher contact tiers. A modular stack avoids paying for unused suite modules and cuts recurring spend by ~" + fmt(diff) + "/yr." + onboardingNote;
+      }
+
+      document.getElementById("crm-pitch").textContent =
+        "CRM stack estimate (" + seats + " seats, " + contactLabel + ", " + tierLabel + "):\n" +
+        "• HubSpot (est. recurring): ~" + fmt(hsYr) + "/yr (" + fmt(hsMo) + "/mo)\n" +
+        "• " + modName + " (est. recurring): ~" + fmt(modYr) + "/yr (" + fmt(modMo) + "/mo)\n" +
+        "• Est. recurring gap: ~" + fmt(diff) + "/yr." + (onboardingNote ? " (Excludes HubSpot one-time Pro onboarding fees.)" : "");
+
+      const primaryKey = hsWins ? "hubspot" : "pipedrive";
+      const altKey = hsWins ? "pipedrive" : "hubspot";
+      const primaryLabel = hsWins ? "Explore HubSpot CRM Plans" : "Explore Pipedrive CRM Plans";
+      const altLabel = hsWins ? "Check Pipedrive pricing" : "Check HubSpot pricing";
+
+      document.getElementById("crm-cta").innerHTML =
+        '<a class="cta-btn" href="' + TOOL_LINKS[primaryKey] + '" target="_blank" rel="noopener noreferrer nofollow" onclick="trackEvent(\'saas_affiliate_cta_click\', { tool: \'' + primaryKey + '\', tab: \'crm\', savings: ' + diff + ' })">' + primaryLabel + ' &rarr;</a>' +
+        '<p class="cta-alt">Also reviewing ' + (hsWins ? 'a modular setup' : 'all-in-one') + '? <a href="' + TOOL_LINKS[altKey] + '" target="_blank" rel="noopener noreferrer nofollow" onclick="trackEvent(\'saas_affiliate_cta_click\', { tool: \'' + altKey + '\', tab: \'crm\', savings: ' + diff + ' })">' + altLabel + '</a>' +
+        (!hsWins ? ' &middot; <a href="' + TOOL_LINKS.make + '" target="_blank" rel="noopener noreferrer nofollow" onclick="trackEvent(\'saas_affiliate_cta_click\', { tool: \'make\', tab: \'crm\', savings: ' + diff + ' })">Make plans</a>' : '') +
+        (addNotion ? ' &middot; <a href="' + TOOL_LINKS.notion + '" target="_blank" rel="noopener noreferrer nofollow" onclick="trackEvent(\'saas_affiliate_cta_click\', { tool: \'notion\', tab: \'crm\', savings: ' + diff + ' })">Notion</a>' : '') +
+        '</p>' +
+        '<p class="footnote">Note: Estimates reflect typical annual-billed published list tiers and exclude taxes, partner-waived onboarding fees, or custom bundle discounts. Confirm exact quotes directly with each vendor.</p>';
+    }
+
+    function copySummary(preId, btnId, tab) {
+      const text = document.getElementById(preId).textContent;
+      const btn = document.getElementById(btnId);
+      trackEvent("saas_summary_copy", { tab: tab });
+      const done = function() {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(function() {
+          btn.textContent = "Copy Summary";
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function() { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("tab") === "crm") switchTab("crm", false);
+    calcAutomation();
+    calcCrm();
+    syncToolsFromConfig();
+  </script>
+</body>
+</html>
